@@ -9,7 +9,7 @@ _HEX = re.compile(r"#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})\Z")
 def normalize_hex(text: str) -> str:
     match = _HEX.fullmatch((text or "").strip())
     if not match:
-        raise ValueError(f"不是十六进制颜色: {text}")
+        raise ValueError(f"invalid hex color: {text}")
     body = match.group(1)
     if len(body) == 3:
         body = "".join(ch * 2 for ch in body)
@@ -28,7 +28,7 @@ def same_color(left: str, right: str) -> bool:
 def channel(text: str, name: str) -> int:
     index = {"r": 0, "g": 1, "b": 2}.get(name)
     if index is None:
-        raise ValueError("通道只能是 r g b")
+        raise ValueError("channel must be r, g, or b")
     return to_rgb(text)[index]
 
 
@@ -71,7 +71,7 @@ def invert(text: str) -> str:
 def from_rgb(red: int, green: int, blue: int) -> str:
     for channel in (red, green, blue):
         if channel < 0 or channel > 255:
-            raise ValueError("通道超出 0..255")
+            raise ValueError("channel value out of range 0..255")
     return f"#{red:02X}{green:02X}{blue:02X}"
 
 def flat_color(text: str) -> bool:
