@@ -79,3 +79,6 @@ def flat_color(text: str) -> bool:
 
 def wide_gap(text: str) -> bool:
     return channel_gap(text) >= 128
+
+def is_mid_gray(text: str) -> bool:
+    return is_gray(text) and not is_black(text) and not is_white(text)
