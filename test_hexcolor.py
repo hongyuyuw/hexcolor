@@ -1,6 +1,6 @@
 import unittest
 
-from hexcolor import brightness, channel, channel_gap, from_rgb, invert, is_black, is_dark, is_gray, is_light, is_white, normalize_hex, same_color, to_rgb, flat_color, wide_gap
+from hexcolor import brightness, channel, channel_gap, from_rgb, invert, is_black, is_dark, is_gray, is_light, is_white, normalize_hex, same_color, to_rgb, flat_color, wide_gap, is_mid_gray
 
 
 class HexcolorTest(unittest.TestCase):
@@ -42,6 +42,9 @@ class HexcolorTest(unittest.TestCase):
 
         self.assertTrue(wide_gap("#FF0000"))
         self.assertFalse(wide_gap("#010101"))
+
+        self.assertTrue(is_mid_gray("#808080"))
+        self.assertFalse(is_mid_gray("#000000"))
 
 if __name__ == "__main__":
     unittest.main()
